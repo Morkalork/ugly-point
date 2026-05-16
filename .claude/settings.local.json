@@ -3,7 +3,6 @@
     "allow": [
       "PowerShell(go version *)",
       "PowerShell(git *)",
-      "PowerShell(git *)",
       "Bash(npm --version)",
       "Bash(npm install *)",
       "Bash(npx tsc *)",
@@ -38,8 +37,8 @@
       "Bash(sed -n '/^Renderer.prototype.listitem/,/^};/p' node_modules/marked-terminal/index.js)",
       "Bash(sed -n '/^Renderer.prototype.list /,/^};/p' node_modules/marked-terminal/index.js)",
       "Bash(sed -n '/^Renderer.prototype.text /,/^};/p' node_modules/marked-terminal/index.js)",
-      "Bash(sed -n '/^Renderer.prototype.paragraph/,/^};/p' node_modules/marked-terminal/index.js)",
-      "Bash(git commit *)"
+<<<<<<< HEAD
+      "Bash(sed -n '/^Renderer.prototype.paragraph/,/^};/p' node_modules/marked-terminal/index.js)"
     ]
   }
 }

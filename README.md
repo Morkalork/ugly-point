@@ -23,7 +23,7 @@ npm start presentation.md
 ### With npx (no global install)
 
 ```bash
-npx tsx src/index.ts presentation.md
+npx sad-slides presentation.md
 ```
 
 Replace `presentation.md` with the path to your own file. See `demo.md` for a full-featured example, or `mcp.md` for a real presentation.
