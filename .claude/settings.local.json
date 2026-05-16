@@ -37,8 +37,13 @@
       "Bash(sed -n '/^Renderer.prototype.listitem/,/^};/p' node_modules/marked-terminal/index.js)",
       "Bash(sed -n '/^Renderer.prototype.list /,/^};/p' node_modules/marked-terminal/index.js)",
       "Bash(sed -n '/^Renderer.prototype.text /,/^};/p' node_modules/marked-terminal/index.js)",
-<<<<<<< HEAD
-      "Bash(sed -n '/^Renderer.prototype.paragraph/,/^};/p' node_modules/marked-terminal/index.js)"
+      "Bash(sed -n '/^Renderer.prototype.paragraph/,/^};/p' node_modules/marked-terminal/index.js)",
+      "Bash(npm run *)",
+      "Bash(git merge *)",
+      "Bash(git stash *)",
+      "Bash(grep -E \"CHANGE|CHANGELOG|\\\\.sh$\")",
+      "Bash(chmod +x /home/maffelu/projects/sad-slides/publish.sh)",
+      "Bash(bash -n /home/maffelu/projects/sad-slides/publish.sh)"
     ]
   }
 }
