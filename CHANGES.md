@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.0.2 (2026-05-16)
+
+
+
 ## v1.0.1 (2026-05-16)
 
 - chore: new rules for the machine
