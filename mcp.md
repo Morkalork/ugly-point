@@ -17,7 +17,7 @@ Think *USB-C for AI integrations*: one protocol, many providers.
 Every assistant × every service used to need a bespoke integration.
 
 * Slack-in-Claude, Slack-in-ChatGPT, Slack-in-Cursor — all different.
-* `N × M` integrations to keep alive.
+* Every new assistant meant rebuilding every integration from scratch.
 
 With MCP, a single server speaks the protocol once and every compliant AI client can use it.
 
