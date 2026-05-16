@@ -9,6 +9,24 @@ if ! git diff --quiet || ! git diff --cached --quiet; then
   exit 1
 fi
 
+ORIGINAL_VERSION=$(node -p "require('./package.json').version")
+COMMITTED=false
+TAGGED=false
+
+rollback() {
+  echo "Error: rolling back release changes..." >&2
+  if [ "$TAGGED" = true ]; then
+    git tag -d "v$NEW" 2>/dev/null || true
+  fi
+  if [ "$COMMITTED" = true ]; then
+    git reset --hard HEAD~1
+  else
+    npm version "$ORIGINAL_VERSION" --no-git-tag-version > /dev/null 2>&1 || true
+    git checkout -- CHANGES.md 2>/dev/null || true
+  fi
+}
+trap rollback ERR
+
 # Bump version in package.json + package-lock.json only (no git commit/tag yet)
 npm version "$BUMP" --no-git-tag-version > /dev/null
 NEW=$(node -p "require('./package.json').version")
@@ -49,9 +67,11 @@ npm run build
 # Commit everything that belongs in the release
 git add package.json package-lock.json CHANGES.md dist/
 git commit -m "chore: release v$NEW"
+COMMITTED=true
 
 # Tag, publish, push
 git tag "v$NEW"
+TAGGED=true
 npm publish
 git push && git push --tags
 
