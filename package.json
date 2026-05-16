@@ -3,8 +3,16 @@
   "version": "1.0.0",
   "description": "A CLI alternative to PowerPoint!",
   "type": "module",
-  "main": "src/index.ts",
+  "main": "dist/index.js",
+  "bin": {
+    "sad-slides": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
+    "build": "tsc",
     "start": "tsx src/index.ts"
   },
   "license": "MIT",

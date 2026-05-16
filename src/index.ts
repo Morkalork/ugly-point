@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { parseFile } from './parser.js';
 import { renderSlide } from './renderer.js';
 import { showSlide, clearScreen } from './display.js';
