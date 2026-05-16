@@ -40,22 +40,32 @@ export function showSlide(
   if (highlightRow !== null && highlightRow >= 0 && highlightRow < lineCount) {
     lines[highlightRow] = highlightLine(lines[highlightRow]);
   }
-  const body = lines.join('\n');
+  // Indent every line by one space — the left half of the 1-char margin.
+  // Done after the highlight wrap so col 0 stays blank even on highlighted rows.
+  const body = lines.map((l) => ' ' + l).join('\n');
 
-  // Reserve the final row for the slide counter.
-  const topPad = Math.max(0, Math.floor((rows - lineCount - 1) / 2));
-  const bottomPad = Math.max(0, rows - topPad - lineCount - 1);
+  // Layout reserves: 1 top margin row + content + counter row + 1 bottom margin row.
+  const inner = Math.max(0, rows - 3);
+  const slack = Math.max(0, inner - lineCount);
+  const topPad = Math.floor(slack / 2);
+  const bottomPad = slack - topPad;
 
   const label = chalk.dim(`${current + 1} / ${total}`);
-  const labelPad = Math.max(0, cols - stripAnsi(label).length - 2);
+  const labelLen = stripAnsi(label).length;
+  // Counter ends at col cols-2, so col cols-1 stays blank (the right margin).
+  const labelPad = Math.max(0, cols - 1 - labelLen);
 
   const frame =
     '\x1b[2J\x1b[H' +
+    '\n' + // top margin row
     '\n'.repeat(topPad) +
     body +
+    '\n' + // step off the last body line
     '\n'.repeat(bottomPad) +
     ' '.repeat(labelPad) +
     label;
+  // Cursor is left on the counter row; the unwritten row below it is the
+  // bottom margin (already blank from \x1b[2J).
 
   process.stdout.write(frame);
 }

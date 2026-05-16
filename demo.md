@@ -1,10 +1,6 @@
-# UGLY POINT
+# SAD SLIDES
 
----
-
-A CLI alternative to **PowerPoint** — slides that live in your terminal.
-
-Press `→` to begin.
+## A CLI alternative to PowerPoint
 
 ---
 
@@ -32,11 +28,11 @@ Press `→` to begin.
 
 ## Big titles
 
-A slide containing **only a single `# H1`** is rendered as block-letter ASCII art — like the very first slide.
+A slide that is **just `# H1`** — optionally followed by **`## H2`** — gets rendered as block-letter ASCII art.
 
-If `block` is too wide for the terminal, it shrinks to a narrower font; if even that won't fit, it falls back to the regular bold heading.
+With an H2, a thin line is drawn beneath the title and the H2 text appears as a centered subtitle (like slide 1).
 
-Any other content next to the H1 also falls back. Try a solo `# Hello` to see it.
+If the rendered title is too wide for the terminal, a narrower font is used; if neither fits, the slide falls back to a regular heading. Anything else next to the H1 falls back too.
 
 ---
 
@@ -148,4 +144,4 @@ Resize the window any time — the current slide re-renders to fit.
 
 ## That's all
 
-Go make some **ugly** points :tada:
+Go make some **sad** slides :tada:

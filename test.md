@@ -1,4 +1,4 @@
-# UGLY POINT
+# SAD SLIDES
 
 ## A CLI alternative to PowerPoint!
 
@@ -38,4 +38,4 @@ console.log(greet('world'));
 
 ## That's it
 
-Go make some **ugly** points.
+Go make some **sad** slides.
